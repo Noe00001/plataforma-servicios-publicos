@@ -28,7 +28,7 @@ export class Factura {
     consumoId,
     tarifa,
     cargo_fijo = 0,
-    cargoFijo = 0,
+    cargoFijo,
     valor_total,
     valorTotal,
     fecha_emision = null,
