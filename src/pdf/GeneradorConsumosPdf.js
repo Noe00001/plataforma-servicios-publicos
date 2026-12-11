@@ -8,7 +8,7 @@ export class GeneradorConsumosPdf extends GeneradorReporteBase {
 
     this.dibujarEncabezadoInstitucional(doc, {
       titulo: 'REPORTE HISTÓRICO DE CONSUMOS Y CLIMA',
-      subtitulo: `Suscriptor: ${cliente.nombre} (${cliente.documento}) · Ciudad: ${cliente.ciudad}`,
+      subtitulo: `Suscriptor: ${cliente.nombre} (${cliente.documento}) | Ciudad: ${cliente.ciudad}`,
       correoCuenta
     });
 

@@ -12,7 +12,7 @@ export class GeneradorFacturaPdf extends GeneradorReporteBase {
 
     this.dibujarEncabezadoInstitucional(doc, {
       titulo: `FACTURA DE SERVICIO PÚBLICO N.° ${factura.id}`,
-      subtitulo: `Periodo facturado: ${consumo.periodo} · Estado: ${factura.estado.toUpperCase()}`,
+      subtitulo: `Periodo facturado: ${consumo.periodo} | Estado: ${factura.estado.toUpperCase()}`,
       correoCuenta
     });
 
@@ -31,7 +31,7 @@ export class GeneradorFacturaPdf extends GeneradorReporteBase {
       .text(`Nombre: ${cliente.nombre}`, x + 12, yTarjetas + 26, { width: anchoCol - 24 })
       .text(`Documento: ${cliente.documento}`, x + 12, yTarjetas + 40)
       .text(`Dirección: ${cliente.direccion}`, x + 12, yTarjetas + 54, { width: anchoCol - 24 })
-      .text(`Ciudad: ${cliente.ciudad} · Tel: ${cliente.telefono || 'N/D'}`, x + 12, yTarjetas + 68, { width: anchoCol - 24 });
+      .text(`Ciudad: ${cliente.ciudad} | Tel: ${cliente.telefono || 'N/D'}`, x + 12, yTarjetas + 68, { width: anchoCol - 24 });
 
     const xCol2 = x + anchoCol + 14;
     doc.roundedRect(xCol2, yTarjetas, anchoCol, 92, 5).fillAndStroke('#F8FAFC', '#CBD5E1');
@@ -125,7 +125,7 @@ export class GeneradorFacturaPdf extends GeneradorReporteBase {
       .fillColor('#334155')
       .font('SansRegular')
       .fontSize(8.8)
-      .text(`Fecha de emisión: ${factura.fecha_emision} · Factura ID: ${factura.id}`, x + 14, yEstado + 27);
+      .text(`Fecha de emisión: ${factura.fecha_emision} | Factura ID: ${factura.id}`, x + 14, yEstado + 27);
     doc.restore();
 
     this.numerarPaginas(doc);

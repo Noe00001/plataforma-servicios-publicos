@@ -77,7 +77,7 @@ export class GeneradorReporteBase {
       .fillColor('#93C5FD')
       .font('SansBold')
       .fontSize(9)
-      .text('PLATAFORMA DE SERVICIOS PÚBLICOS · MICROSERVICIOS', x + 16, 52, {
+      .text('PLATAFORMA DE SERVICIOS PÚBLICOS | MICROSERVICIOS', x + 16, 52, {
         width: ancho - 32
       });
 
@@ -303,7 +303,7 @@ export class GeneradorReporteBase {
         .font('SansRegular')
         .fontSize(8)
         .text(
-          'Plataforma de Servicios Públicos · Documento informativo oficial',
+          'Plataforma de Servicios Públicos | Documento informativo oficial',
           x,
           yPie,
           { width: ancho * 0.65, lineBreak: false }

@@ -14,7 +14,7 @@ export class GeneradorPqrsPdf extends GeneradorReporteBase {
 
     this.dibujarEncabezadoInstitucional(doc, {
       titulo: 'CONSOLIDADO DE PQRS Y BORRADORES DE ATENCIÓN',
-      subtitulo: `Total radicadas: ${lista.length} · Abiertas: ${abiertas.length} · Respondidas: ${respondidas.length}`,
+      subtitulo: `Total radicadas: ${lista.length} | Abiertas: ${abiertas.length} | Respondidas: ${respondidas.length}`,
       correoCuenta
     });
 
@@ -58,7 +58,7 @@ export class GeneradorPqrsPdf extends GeneradorReporteBase {
           .font('SansBold')
           .fontSize(9.5)
           .text(
-            `PQRS #${caso.id} · [${caso.tipo}] ${caso.asunto} — ${caso.cliente_nombre || `Cliente ${caso.cliente_id}`}`,
+            `PQRS #${caso.id} - [${caso.tipo}] ${caso.asunto} - ${caso.cliente_nombre || `Cliente ${caso.cliente_id}`}`,
             x,
             doc.y,
             { width: ancho }
