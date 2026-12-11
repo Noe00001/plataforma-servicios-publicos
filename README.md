@@ -30,9 +30,9 @@ flowchart LR
 | Componente | Rama Git (huérfana) | Plataforma | Puerto local | URL Pública (actualizar al desplegar) |
 |---|---|---|---|---|
 | Documentación, SQL y Postman | `main` | GitHub | — | `https://github.com/Noe00001/plataforma-servicios-publicos` |
-| Microservicio de Autenticación | `srv-autenticacion` | Render | `3001` | `https://srv-autenticacion.onrender.com` |
-| Microservicio de Servicios Públicos | `srv-servicios` | Render | `3000` | `https://srv-servicios.onrender.com` |
-| Microservicio de Reportes e IA | `srv-reportes` | Render | `3002` | `https://srv-reportes.onrender.com` |
+| Microservicio de Autenticación | `srv-autenticacion` | Render | `3001` | `https://plataforma-servicios-publicos-1.onrender.com` |
+| Microservicio de Servicios Públicos | `srv-servicios` | Render | `3000` | `https://plataforma-servicios-publicos.onrender.com` |
+| Microservicio de Reportes e IA | `srv-reportes` | Render | `3002` | `https://plataforma-servicios-publicos-2.onrender.com` |
 | Portal Web SPA (React + Vite) | `frontend-react` | Vercel | `5173` | `https://plataforma-servicios-publicos.vercel.app` |
 
 ---

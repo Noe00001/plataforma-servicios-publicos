@@ -8,17 +8,17 @@
   "variable": [
     {
       "key": "authUrl",
-      "value": "https://srv-autenticacion.onrender.com",
+      "value": "https://plataforma-servicios-publicos-1.onrender.com",
       "type": "string"
     },
     {
       "key": "serviciosUrl",
-      "value": "https://srv-servicios.onrender.com",
+      "value": "https://plataforma-servicios-publicos.onrender.com",
       "type": "string"
     },
     {
       "key": "reportesUrl",
-      "value": "https://srv-reportes.onrender.com",
+      "value": "https://plataforma-servicios-publicos-2.onrender.com",
       "type": "string"
     },
     {
