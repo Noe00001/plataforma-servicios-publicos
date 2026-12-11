@@ -105,7 +105,7 @@ JWT_SECRET=
 CORS_ORIGIN=https://<frontend>.vercel.app
 SERVICIOS_API_URL=https://<srv-servicios>.onrender.com
 SERVICIOS_TIMEOUT_MS=60000
-AI_API_URL=https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent
+AI_API_URL=https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent
 AI_API_KEY=
 AI_TIMEOUT_MS=20000
 ```
