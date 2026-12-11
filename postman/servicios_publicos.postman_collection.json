@@ -1,0 +1,530 @@
+{
+  "info": {
+    "_postman_id": "9f8c2e10-4b7d-4e92-8a31-52c01f90e4a1",
+    "name": "Plataforma de Servicios Públicos - Microservicios",
+    "description": "Colección oficial de pruebas (casos exitosos y de error) para srv-autenticacion, srv-servicios y srv-reportes.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "authUrl",
+      "value": "https://srv-autenticacion.onrender.com",
+      "type": "string"
+    },
+    {
+      "key": "serviciosUrl",
+      "value": "https://srv-servicios.onrender.com",
+      "type": "string"
+    },
+    {
+      "key": "reportesUrl",
+      "value": "https://srv-reportes.onrender.com",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "codigoOAuth",
+      "value": "PEGAR_CODIGO_DE_UN_SOLO_USO",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Auth (srv-autenticacion)",
+      "item": [
+        {
+          "name": "Healthcheck srv-autenticacion (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{authUrl}}/"
+          }
+        },
+        {
+          "name": "Mostrar resultado código OAuth (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{authUrl}}/api/auth/oauth/resultado?codigo={{codigoOAuth}}"
+          }
+        },
+        {
+          "name": "Canjear código de un solo uso por JWT (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 y token recibido', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "  const data = pm.response.json();",
+                  "  pm.expect(data.token).to.be.a('string');",
+                  "  pm.collectionVariables.set('token', data.token);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codigo\": \"{{codigoOAuth}}\"\n}"
+            },
+            "url": "{{authUrl}}/api/auth/oauth/token"
+          }
+        },
+        {
+          "name": "Obtener perfil autenticado (200)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{authUrl}}/api/auth/perfil"
+          }
+        },
+        {
+          "name": "[Error 401] Código ya usado o vencido",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codigo\": \"codigo_invalido_o_reutilizado_12345\"\n}"
+            },
+            "url": "{{authUrl}}/api/auth/oauth/token"
+          }
+        },
+        {
+          "name": "[Error 401] Perfil sin token JWT",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{authUrl}}/api/auth/perfil"
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Clientes (srv-servicios)",
+      "item": [
+        {
+          "name": "Healthcheck srv-servicios (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{serviciosUrl}}/"
+          }
+        },
+        {
+          "name": "Listar clientes activos (200)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{serviciosUrl}}/api/clientes"
+          }
+        },
+        {
+          "name": "Crear cliente con geocodificación Open-Meteo (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"documento\": \"1032498765\",\n  \"nombre\": \"Mateo Giraldo Ospina\",\n  \"direccion\": \"Cra. 23 # 64-15 Edificio Robledo\",\n  \"ciudad\": \"Manizales\",\n  \"telefono\": \"3124567890\"\n}"
+            },
+            "url": "{{serviciosUrl}}/api/clientes"
+          }
+        },
+        {
+          "name": "Detalle de cliente con sus servicios (200)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{serviciosUrl}}/api/clientes/1"
+          }
+        },
+        {
+          "name": "Editar cliente (200)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"telefono\": \"3009998877\"\n}"
+            },
+            "url": "{{serviciosUrl}}/api/clientes/1"
+          }
+        },
+        {
+          "name": "Borrado lógico de cliente (200)",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{serviciosUrl}}/api/clientes/6"
+          }
+        },
+        {
+          "name": "[Error 400] Crear cliente con campo vacío",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"documento\": \"\",\n  \"nombre\": \"Cliente Incompleto\",\n  \"direccion\": \"Calle 10\",\n  \"ciudad\": \"Medellín\"\n}"
+            },
+            "url": "{{serviciosUrl}}/api/clientes"
+          }
+        },
+        {
+          "name": "[Error 400] Detalle con ID no entero 'abc'",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{serviciosUrl}}/api/clientes/abc"
+          }
+        },
+        {
+          "name": "[Error 404] Detalle de cliente inexistente o inactivo",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{serviciosUrl}}/api/clientes/99999"
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Servicios Contratados (srv-servicios)",
+      "item": [
+        {
+          "name": "Listar todos los servicios (200)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{serviciosUrl}}/api/servicios"
+          }
+        },
+        {
+          "name": "Listar servicios por cliente (200)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{serviciosUrl}}/api/servicios/cliente/1"
+          }
+        },
+        {
+          "name": "Crear servicio contratado (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cliente_id\": 1,\n  \"tipo\": \"Gas\",\n  \"numero_medidor\": \"MED-GAS-1003\"\n}"
+            },
+            "url": "{{serviciosUrl}}/api/servicios"
+          }
+        },
+        {
+          "name": "[Error 400] Tipo de servicio inválido",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cliente_id\": 1,\n  \"tipo\": \"Internet\",\n  \"numero_medidor\": \"INT-999\"\n}"
+            },
+            "url": "{{serviciosUrl}}/api/servicios"
+          }
+        },
+        {
+          "name": "[Error 409] Servicio activo duplicado del mismo tipo",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cliente_id\": 1,\n  \"tipo\": \"Acueducto\",\n  \"numero_medidor\": \"MED-ACU-DUPLICADO\"\n}"
+            },
+            "url": "{{serviciosUrl}}/api/servicios"
+          }
+        },
+        {
+          "name": "[Error 409] Eliminar servicio con consumos asociados",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{serviciosUrl}}/api/servicios/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Consumos y Open-Meteo (srv-servicios)",
+      "item": [
+        {
+          "name": "Registrar consumo con clima Open-Meteo (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"servicio_id\": 6,\n  \"periodo\": \"2026-11\",\n  \"fecha_lectura\": \"2026-11-28\",\n  \"lectura\": 18.40\n}"
+            },
+            "url": "{{serviciosUrl}}/api/consumos"
+          }
+        },
+        {
+          "name": "Listar consumos de un servicio (200)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{serviciosUrl}}/api/consumos/servicio/1"
+          }
+        },
+        {
+          "name": "Historial de consumos de un cliente con clima (200)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{serviciosUrl}}/api/consumos/cliente/1"
+          }
+        },
+        {
+          "name": "[Error 400] Lectura negativa",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"servicio_id\": 1,\n  \"periodo\": \"2026-12\",\n  \"fecha_lectura\": \"2026-12-01\",\n  \"lectura\": -15\n}"
+            },
+            "url": "{{serviciosUrl}}/api/consumos"
+          }
+        },
+        {
+          "name": "[Error 400] Fecha de lectura futura",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"servicio_id\": 1,\n  \"periodo\": \"2029-05\",\n  \"fecha_lectura\": \"2029-05-15\",\n  \"lectura\": 20\n}"
+            },
+            "url": "{{serviciosUrl}}/api/consumos"
+          }
+        },
+        {
+          "name": "[Error 409] Eliminar consumo ya facturado",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{serviciosUrl}}/api/consumos/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Facturas y Strategy (srv-servicios)",
+      "item": [
+        {
+          "name": "Generar factura calculada en servidor (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"consumoId\": 7,\n  \"valor_total\": 1\n}"
+            },
+            "url": "{{serviciosUrl}}/api/facturas"
+          }
+        },
+        {
+          "name": "Listar facturas de un cliente (200)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{serviciosUrl}}/api/facturas/cliente/1"
+          }
+        },
+        {
+          "name": "Detalle completo de factura (200)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{serviciosUrl}}/api/facturas/1/detalle"
+          }
+        },
+        {
+          "name": "Pagar factura pendiente (200)",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{serviciosUrl}}/api/facturas/6/pagar"
+          }
+        },
+        {
+          "name": "[Error 409] Pagar factura dos veces",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{serviciosUrl}}/api/facturas/1/pagar"
+          }
+        },
+        {
+          "name": "[Error 400] Generar factura con consumo inexistente",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"consumoId\": 99999\n}"
+            },
+            "url": "{{serviciosUrl}}/api/facturas"
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. PQRS (srv-servicios)",
+      "item": [
+        {
+          "name": "Listar PQRS (200)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{serviciosUrl}}/api/pqrs"
+          }
+        },
+        {
+          "name": "Crear PQRS (siempre nace abierta) (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cliente_id\": 1,\n  \"servicio_id\": 1,\n  \"tipo\": \"Petición\",\n  \"asunto\": \"Solicitud de duplicado de lectura\",\n  \"descripcion\": \"Solicito confirmación de la fecha exacta de lectura del medidor MED-ACU-1001.\"\n}"
+            },
+            "url": "{{serviciosUrl}}/api/pqrs"
+          }
+        },
+        {
+          "name": "Responder PQRS abierta (200)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"respuesta\": \"Se realizó validación técnica de la lectura y se confirma normalidad en el medidor.\"\n}"
+            },
+            "url": "{{serviciosUrl}}/api/pqrs/1/responder"
+          }
+        },
+        {
+          "name": "[Error 400] Responder PQRS con respuesta vacía",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"respuesta\": \"   \"\n}"
+            },
+            "url": "{{serviciosUrl}}/api/pqrs/3/responder"
+          }
+        }
+      ]
+    },
+    {
+      "name": "7. Reportes PDF e IA (srv-reportes)",
+      "item": [
+        {
+          "name": "Healthcheck srv-reportes (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{reportesUrl}}/"
+          }
+        },
+        {
+          "name": "Descargar PDF de Factura (200 application/pdf)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{reportesUrl}}/api/reportes/factura/1"
+          }
+        },
+        {
+          "name": "Descargar PDF Historial Consumos + IA Gemini (200 application/pdf)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{reportesUrl}}/api/reportes/consumos/1"
+          }
+        },
+        {
+          "name": "Descargar PDF Consolidado PQRS + Borradores IA (200 application/pdf)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{reportesUrl}}/api/reportes/pqrs"
+          }
+        },
+        {
+          "name": "[Error 401] Descargar reporte sin token JWT",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{reportesUrl}}/api/reportes/pqrs"
+          }
+        }
+      ]
+    }
+  ]
+}
