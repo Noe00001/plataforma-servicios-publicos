@@ -18,7 +18,7 @@ export const env = Object.freeze({
   serviciosTimeoutMs: Number(process.env.SERVICIOS_TIMEOUT_MS) || 60000,
   aiApiUrl:
     process.env.AI_API_URL ||
-    'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent',
   aiApiKey: process.env.AI_API_KEY || '',
   aiTimeoutMs: Number(process.env.AI_TIMEOUT_MS) || 20000
 });
