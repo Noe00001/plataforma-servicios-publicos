@@ -32,12 +32,12 @@ export class GeneradorPqrsPdf extends GeneradorReporteBase {
     this.dibujarTabla(
       doc,
       [
-        { clave: 'id', titulo: 'ID', ancho: 38, negrita: true },
-        { clave: 'tipo', titulo: 'Tipo', ancho: 68 },
-        { clave: 'cliente', titulo: 'Cliente / Servicio', ancho: 132 },
-        { clave: 'asunto', titulo: 'Asunto', ancho: 148 },
-        { clave: 'estado', titulo: 'Estado', ancho: 68, negrita: true },
-        { clave: 'fecha', titulo: 'Radicado', ancho: 62 }
+        { clave: 'id', titulo: 'ID', ancho: 34, negrita: true },
+        { clave: 'tipo', titulo: 'Tipo', ancho: 62 },
+        { clave: 'cliente', titulo: 'Cliente / Servicio', ancho: 126 },
+        { clave: 'asunto', titulo: 'Asunto', ancho: 138 },
+        { clave: 'estado', titulo: 'Estado', ancho: 82, negrita: true },
+        { clave: 'fecha', titulo: 'Radicado', ancho: 74 }
       ],
       filas
     );
