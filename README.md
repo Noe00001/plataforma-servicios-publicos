@@ -29,7 +29,7 @@ flowchart LR
 
 | Componente | Rama Git (huérfana) | Plataforma | Puerto local | URL Pública (actualizar al desplegar) |
 |---|---|---|---|---|
-| Documentación, SQL y Postman | `main` | GitHub | — | `https://github.com/<usuario>/<repositorio>` |
+| Documentación, SQL y Postman | `main` | GitHub | — | `https://github.com/Noe00001/plataforma-servicios-publicos` |
 | Microservicio de Autenticación | `srv-autenticacion` | Render | `3001` | `https://srv-autenticacion.onrender.com` |
 | Microservicio de Servicios Públicos | `srv-servicios` | Render | `3000` | `https://srv-servicios.onrender.com` |
 | Microservicio de Reportes e IA | `srv-reportes` | Render | `3002` | `https://srv-reportes.onrender.com` |
